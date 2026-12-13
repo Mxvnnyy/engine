@@ -1,0 +1,67 @@
+#include <DX3D/Graphics/RenderSystem.h>
+#include <DX3D/Graphics/GraphicLogUtils.h>
+#include <DX3D/Graphics/SwapChain.h>
+
+using namespace dx3d; 
+
+
+dx3d::RenderSystem::RenderSystem(const RenderSystemDesc& desc): Base(desc.base) {
+
+	D3D_FEATURE_LEVEL featureLevel{};
+
+	UINT CreateDeviceFlags{};
+
+	//enables the use of specific runtime debuggers 
+	#ifdef _DEBUG
+		CreateDeviceFlags |= D3D11_CREATE_DEVICE_DEBUG;
+	#endif 
+
+
+
+	// creates the device which will attempt to render the graphics 
+	DX3DGraphicsLogErrorAndThrow(D3D11CreateDevice
+	(
+		NULL,
+		D3D_DRIVER_TYPE_HARDWARE, //implements D3D features on the hardware which allows for better proformance 
+		NULL,
+		CreateDeviceFlags, //create our flags incase of errors
+		NULL,
+		0, D3D11_SDK_VERSION, // specifies which directx11 version were using 
+		&m_d3dDevice, // takes in our resources for our shaders 
+		&featureLevel, //our specific feature lvl we set 
+		&m_d3dContext),//shaders themselves 
+		"Direct3D11 Initialization failed. Sowwy :3"
+	);
+
+	//Allows us to have access to the entry point of the DXGI device 
+	DX3DGraphicsLogErrorAndThrow(m_d3dDevice->QueryInterface(IID_PPV_ARGS(&m_dxgiDevice)), //IID_PPV_ARGS is used to retrive a ptr 
+		"QuaryInterface Failed to Retrive IDXGIDevice, woops");
+
+	//allows access to the primary GPU 
+	DX3DGraphicsLogErrorAndThrow(m_dxgiDevice->GetParent(IID_PPV_ARGS(&m_dxgiAdapter)),  
+		"GetParent Failed to Retrive IDXGIAdapter, OHH crap");
+
+	//allows us to manage the adapter and start the swap chain 
+	DX3DGraphicsLogErrorAndThrow(m_dxgiAdapter->GetParent(IID_PPV_ARGS(&m_dxgiFactory)),
+		"GetParent Failed to Retrive IDXGIFactory, My apologies original gangster");
+
+
+}
+
+
+dx3d::RenderSystem::~RenderSystem() {
+
+}
+
+SwapChainPtr dx3d::RenderSystem::createSwapChain(const SwapChainDesc& desc) {
+	
+	return std::make_shared<SwapChain>(desc, getGraphicsResourceDesc()); 
+
+}
+
+GraphicsResourceDesc dx3d::RenderSystem::getGraphicsResourceDesc() {
+	
+	return  { {m_logger} , *m_d3dDevice.Get(), *m_dxgiFactory.Get() };
+
+};
+

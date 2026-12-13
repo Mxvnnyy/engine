@@ -1,0 +1,5 @@
+*.vcxproj
+*.vsidx
+.vs/*
+.claudiaideconfig
+BIN/*

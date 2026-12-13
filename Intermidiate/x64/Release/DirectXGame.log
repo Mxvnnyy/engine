@@ -1,0 +1,10 @@
+﻿  Base.cpp
+  GameModule.cpp
+  WIN32GameModule.cpp
+  main.cpp
+  Win32Window.cpp
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 23 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  DirectXGame.vcxproj -> C:\Users\josee\OneDrive\Desktop\Dev\DirectXGame\Bin\x64\Release\DirectXGame.exe
