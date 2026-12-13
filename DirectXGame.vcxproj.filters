@@ -91,6 +91,6 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Intermidiate\README.md" />
+    <None Include="README.md" />
   </ItemGroup>
 </Project>
