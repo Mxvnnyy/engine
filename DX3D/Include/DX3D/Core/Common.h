@@ -44,6 +44,7 @@ namespace dx3d {
 
 	struct GameModuleDesc
 	{
+		Rect windowSize { 1280, 720 };
 		Logger::LogLevel loglevel = Logger::LogLevel::Error;
 	};
 

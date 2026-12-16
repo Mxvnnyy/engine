@@ -7,19 +7,29 @@
 
 namespace dx3d {
 
-	class RenderSystem final: public Base
+	/*
+		enable_shared_from_this
+
+			allows us to create a share ptr between certain resources of the program
+			why would i need this? 
+				- We want to make sure that nothing gets made before or lives after the deallocation of our rendering system
+	*/
+
+
+
+	class RenderSystem final: public Base, public std::enable_shared_from_this<RenderSystem>
 	{
 	public:
 
-		explicit RenderSystem(const RenderSystemDesc& desc);
+		explicit RenderSystem(const RenderSystemDesc& desc) ;
 		
 		virtual ~RenderSystem() override;
 
-		SwapChainPtr createSwapChain(const SwapChainDesc& desc); 
+		SwapChainPtr createSwapChain(const SwapChainDesc& desc) const; 
 
 	private: 
 
-		GraphicsResourceDesc getGraphicsResourceDesc(); 
+		GraphicsResourceDesc getGraphicsResourceDesc() const noexcept; 
 
 
 	private:

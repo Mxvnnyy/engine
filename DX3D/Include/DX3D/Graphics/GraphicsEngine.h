@@ -19,7 +19,7 @@ namespace dx3d {
 
 	private:
 		//unique ptr is a non copyable pointer to an array list 
-		std::unique_ptr<RenderSystem> m_renderSystem; 
+		std::shared_ptr<RenderSystem> m_renderSystem; 
 
 
 	};

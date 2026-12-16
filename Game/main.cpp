@@ -4,7 +4,7 @@ int main() {
 
 	try
 	{
-		dx3d::GameModule game({dx3d::Logger::LogLevel::Info});
+		dx3d::GameModule game({ {1280, 720},dx3d::Logger::LogLevel::Info});
 		game.run();
 	}
 

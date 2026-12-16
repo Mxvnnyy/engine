@@ -12,7 +12,7 @@ dx3d::GameModule::GameModule(const GameModuleDesc& desc):
 	m_loggerPtr(&m_logger) //makes sure that the game class is the only unique owner of the logger
 {
 	m_graphicEngine = std::make_unique<GraphicsEngine>(GraphicsEngineDesc{m_logger});
-	m_display = std::make_unique<Display>(DisplayDesc{ {m_logger , {1280, 720} }, m_graphicEngine->getRenderSystem() });
+	m_display = std::make_unique<Display>(DisplayDesc{ {m_logger , desc.windowSize }, m_graphicEngine->getRenderSystem() });
 
 
 	DX3DLogInfo("Game Initialized :3");
