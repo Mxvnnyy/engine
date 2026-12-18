@@ -16,9 +16,24 @@ namespace dx3d {
 		};
 
 		explicit Logger(LogLevel loglevel = LogLevel::Error); 
-		
+		virtual ~Logger();
+
 		//take in lvl and message in order to log like this [Level:Error] (message: failed to connect or smt) :3
 		void log(LogLevel level, const char* message) const;
+
+
+	protected:
+
+		// makes sure that the logger is never not called on certain instances 
+		Logger(const Logger&) = delete; 
+
+		Logger(Logger&&) = delete; 
+
+		Logger& operator = (const Logger&) = delete; 
+
+		Logger& operator = (Logger&) = delete; 
+
+
 
 	private:
 

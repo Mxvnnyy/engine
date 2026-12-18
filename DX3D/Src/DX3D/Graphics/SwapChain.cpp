@@ -21,7 +21,7 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc
 	dxgiSwapDesc.Windowed = TRUE; 
 
 	//SwapChain
-	DX3DGraphicsLogErrorAndThrow(m_dxgiFactory.CreateSwapChain (&m_device, &dxgiSwapDesc,&m_SwapChain), 
+	DX3DGraphicsLogThrowOnFail(m_dxgiFactory.CreateSwapChain (&m_device, &dxgiSwapDesc,&m_SwapChain), 
 		"Failed to Initialize the SwapChain, (my bad bro. i didnt think it would be this crazy)"
 	);
 

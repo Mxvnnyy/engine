@@ -10,6 +10,11 @@ dx3d::Logger::Logger(LogLevel loglevel): m_loglevel(loglevel)
 
 }
 
+dx3d::Logger::~Logger()
+{
+
+}
+
 void dx3d::Logger::log(LogLevel level, const char* message) const
 {
 	//takes in a specific log Level and returns the corresponding string

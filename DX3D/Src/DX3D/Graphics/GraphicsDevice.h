@@ -17,13 +17,13 @@ namespace dx3d {
 
 
 
-	class RenderSystem final: public Base, public std::enable_shared_from_this<RenderSystem>
+	class GraphicsDevice final: public Base, public std::enable_shared_from_this<GraphicsDevice>
 	{
 	public:
 
-		explicit RenderSystem(const RenderSystemDesc& desc) ;
+		explicit GraphicsDevice(const GraphicsDeviceDesc& desc) ;
 		
-		virtual ~RenderSystem() override;
+		virtual ~GraphicsDevice() override;
 
 		SwapChainPtr createSwapChain(const SwapChainDesc& desc) const; 
 

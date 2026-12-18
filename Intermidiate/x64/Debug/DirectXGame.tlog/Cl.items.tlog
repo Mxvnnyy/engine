@@ -5,6 +5,6 @@ C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\GameModule\WIN32GameMo
 C:\Users\josee\source\repos\Dev\DirectXGame\Game\main.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\main.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Window\Win32\Win32Window.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\Win32Window.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Graphics\GraphicsEngine.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\GraphicsEngine.obj
-C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Graphics\RenderSystem.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\RenderSystem.obj
+C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Graphics\GraphicsDevice.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\GraphicsDevice.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Core\Logger.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\Logger.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Graphics\SwapChain.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\SwapChain.obj

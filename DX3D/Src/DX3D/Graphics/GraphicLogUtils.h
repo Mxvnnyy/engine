@@ -4,7 +4,7 @@
 namespace dx3d {
 
 	//easier way of logging messages that way it doesnt produce build up and lower proformance 
-#define DX3DGraphicsLogErrorAndThrow(hr, message)\
+#define DX3DGraphicsLogThrowOnFail(hr, message)\
 	{\
 	auto res = (hr);\
 	if (FAILED(res))\

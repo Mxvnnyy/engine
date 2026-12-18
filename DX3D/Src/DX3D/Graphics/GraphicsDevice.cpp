@@ -1,11 +1,11 @@
-#include <DX3D/Graphics/RenderSystem.h>
+#include <DX3D/Graphics/GraphicsDevice.h>
 #include <DX3D/Graphics/GraphicLogUtils.h>
 #include <DX3D/Graphics/SwapChain.h>
 
 using namespace dx3d; 
 
 
-dx3d::RenderSystem::RenderSystem(const RenderSystemDesc& desc): Base(desc.base) {
+dx3d::GraphicsDevice::GraphicsDevice(const GraphicsDeviceDesc& desc): Base(desc.base) {
 
 	D3D_FEATURE_LEVEL featureLevel{};
 
@@ -19,7 +19,7 @@ dx3d::RenderSystem::RenderSystem(const RenderSystemDesc& desc): Base(desc.base) 
 
 
 	// creates the device which will attempt to render the graphics 
-	DX3DGraphicsLogErrorAndThrow(D3D11CreateDevice
+	DX3DGraphicsLogThrowOnFail(D3D11CreateDevice
 	(
 		NULL,
 		D3D_DRIVER_TYPE_HARDWARE, //implements D3D features on the hardware which allows for better proformance 
@@ -34,32 +34,32 @@ dx3d::RenderSystem::RenderSystem(const RenderSystemDesc& desc): Base(desc.base) 
 	);
 
 	//Allows us to have access to the entry point of the DXGI device 
-	DX3DGraphicsLogErrorAndThrow(m_d3dDevice->QueryInterface(IID_PPV_ARGS(&m_dxgiDevice)), //IID_PPV_ARGS is used to retrive a ptr 
+	DX3DGraphicsLogThrowOnFail(m_d3dDevice->QueryInterface(IID_PPV_ARGS(&m_dxgiDevice)), //IID_PPV_ARGS is used to retrive a ptr 
 		"QuaryInterface Failed to Retrive IDXGIDevice, woops");
 
 	//allows access to the primary GPU 
-	DX3DGraphicsLogErrorAndThrow(m_dxgiDevice->GetParent(IID_PPV_ARGS(&m_dxgiAdapter)),  
+	DX3DGraphicsLogThrowOnFail(m_dxgiDevice->GetParent(IID_PPV_ARGS(&m_dxgiAdapter)),  
 		"GetParent Failed to Retrive IDXGIAdapter, OHH crap");
 
 	//allows us to manage the adapter and start the swap chain 
-	DX3DGraphicsLogErrorAndThrow(m_dxgiAdapter->GetParent(IID_PPV_ARGS(&m_dxgiFactory)),
+	DX3DGraphicsLogThrowOnFail(m_dxgiAdapter->GetParent(IID_PPV_ARGS(&m_dxgiFactory)),
 		"GetParent Failed to Retrive IDXGIFactory, My apologies original gangster");
 
 
 }
 
 
-dx3d::RenderSystem::~RenderSystem() {
+dx3d::GraphicsDevice::~GraphicsDevice() {
 
 }
 
-SwapChainPtr dx3d::RenderSystem::createSwapChain(const SwapChainDesc& desc) const {
+SwapChainPtr dx3d::GraphicsDevice::createSwapChain(const SwapChainDesc& desc) const {
 	
 	return std::make_shared<SwapChain>(desc, getGraphicsResourceDesc()); 
 
 }
 
-GraphicsResourceDesc dx3d::RenderSystem::getGraphicsResourceDesc() const noexcept {
+GraphicsResourceDesc dx3d::GraphicsDevice::getGraphicsResourceDesc() const noexcept {
 	
 	return  { {m_logger} , shared_from_this() ,*m_d3dDevice.Get(), *m_dxgiFactory.Get()};
 

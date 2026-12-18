@@ -9,7 +9,7 @@ namespace dx3d {
 	struct GraphicsResourceDesc  {
 		
 		BaseDesc Base;
-		std::shared_ptr<const RenderSystem> renderSystem; 
+		std::shared_ptr<const GraphicsDevice> graphicsDevice; 
 		ID3D11Device& device;
 		IDXGIFactory& Factory;
 
@@ -20,7 +20,7 @@ namespace dx3d {
 class GraphicsResources: public Base  {
 protected:
 
-	std::shared_ptr<const RenderSystem> m_renderSystem; 
+	std::shared_ptr<const GraphicsDevice> m_graphicsDevice; 
 	ID3D11Device& m_device; 
 	IDXGIFactory& m_dxgiFactory;
 
@@ -30,7 +30,7 @@ public:
 		explicit GraphicsResources(const GraphicsResourceDesc& desc):
 
 			Base(desc.Base),
-			m_renderSystem(desc.renderSystem), 
+			m_graphicsDevice(desc.graphicsDevice), 
 			m_device(desc.device),
 			m_dxgiFactory(desc.Factory)
 		{

@@ -11,7 +11,7 @@ namespace dx3d {
 	class GameModule;
 	
 	class GraphicsEngine;
-	class RenderSystem;
+	class GraphicsDevice;
 	class Logger;
 	class SwapChain; 
 	class Display; 
