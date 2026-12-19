@@ -12,7 +12,8 @@ namespace dx3d {
 		virtual ~GameModule() override;
 
 		virtual void run() final; //final means that the run method cannot be overwritten or inheritted (NOTE FOR FUTURE ME)
-
+	private: 
+		void onInternalUpdate(); 
 	private:
 		
 		//

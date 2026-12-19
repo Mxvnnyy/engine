@@ -1,11 +1,3 @@
-﻿  Display.cpp
-  Base.cpp
-  GameModule.cpp
-  WIN32GameModule.cpp
-  main.cpp
-  Win32Window.cpp
+﻿  GameModule.cpp
   GraphicsEngine.cpp
-  GraphicsDevice.cpp
-  Logger.cpp
-  SwapChain.cpp
   DirectXGame.vcxproj -> C:\Users\josee\source\repos\Dev\DirectXGame\Bin\x64\Debug\DirectXGame.exe

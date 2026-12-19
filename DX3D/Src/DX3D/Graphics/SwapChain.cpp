@@ -1,7 +1,8 @@
 #include <DX3D/Graphics/SwapChain.h>
 
 
-dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc& Gdesc) : 
+
+dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc& Gdesc) :
 	
 	GraphicsResources(Gdesc)
 
@@ -25,6 +26,25 @@ dx3d::SwapChain::SwapChain(const SwapChainDesc& desc, const GraphicsResourceDesc
 		"Failed to Initialize the SwapChain, (my bad bro. i didnt think it would be this crazy)"
 	);
 
+	reloadBuffer(); 
 
+}
+
+void dx3d::SwapChain::Present(bool vsync)
+{
+	DX3DGraphicsLogThrowOnFail(m_SwapChain->Present(vsync, 0),
+		"Present failed... ");
+
+
+}
+
+void dx3d::SwapChain::reloadBuffer()
+{
+	Microsoft::WRL::ComPtr<ID3D11Texture2D> buffer{}; 
+	DX3DGraphicsLogThrowOnFail(m_SwapChain->GetBuffer(0, IID_PPV_ARGS(&buffer)),
+		"GetBuffer failed...");
+
+	DX3DGraphicsLogThrowOnFail(m_device.CreateRenderTargetView(buffer.Get(), nullptr, &m_rtv), 
+		"CreateRenderTargetView failed...");
 
 }

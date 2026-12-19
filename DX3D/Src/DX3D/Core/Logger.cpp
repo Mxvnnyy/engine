@@ -15,8 +15,7 @@ dx3d::Logger::~Logger()
 
 }
 
-void dx3d::Logger::log(LogLevel level, const char* message) const
-{
+void dx3d::Logger::log(LogLevel level, const char* message) {
 	//takes in a specific log Level and returns the corresponding string
 	auto logLevelToString = [](LogLevel level) {
 

@@ -15,12 +15,15 @@ namespace dx3d {
 		virtual ~GraphicsEngine() override;
 
 
-		GraphicsDevice& getGraphicsDevice() const noexcept; 
+		GraphicsDevice& getGraphicsDevice() noexcept; 
+
+		void render(SwapChain& swapChain); 
 
 	private:
 		//unique ptr is a non copyable pointer to an array list 
 		std::shared_ptr<GraphicsDevice> m_graphicsDevice; 
 
+		DeviceContextPtr m_deviceContext{};
 
 	};
 

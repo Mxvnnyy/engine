@@ -2,6 +2,7 @@ C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\GameModule\Display.cpp
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Core\Base.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\Base.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\GameModule\GameModule.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\GameModule.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\GameModule\WIN32GameModule\WIN32GameModule.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\WIN32GameModule.obj
+C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Graphics\DeviceContext.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\DeviceContext.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\Game\main.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\main.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Window\Win32\Win32Window.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\Win32Window.obj
 C:\Users\josee\source\repos\Dev\DirectXGame\DX3D\Src\DX3D\Graphics\GraphicsEngine.cpp;C:\Users\josee\source\repos\Dev\DirectXGame\Intermidiate\x64\Debug\GraphicsEngine.obj

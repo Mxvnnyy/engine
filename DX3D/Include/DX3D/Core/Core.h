@@ -15,6 +15,7 @@ namespace dx3d {
 	class Logger;
 	class SwapChain; 
 	class Display; 
+	class DeviceContext; 
 
 	//assigning types to thier values for ingame math
 	using i32 = int; 
@@ -25,5 +26,5 @@ namespace dx3d {
 
 	//shared ptrs keep track of things stored in memory like ptrs and when the pointer is 0/ out of scope its automatically dellocates that spot in memory freeing it 
 	using SwapChainPtr = std::shared_ptr<SwapChain>;
-
+	using DeviceContextPtr = std::shared_ptr<DeviceContext>; 
 }

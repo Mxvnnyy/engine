@@ -24,7 +24,8 @@ void dx3d::GameModule::run() {
 
 		}
 
-		// waits 1 sec for every message request
-		Sleep(1);
+		//
+		onInternalUpdate(); 
 	}
 }
+

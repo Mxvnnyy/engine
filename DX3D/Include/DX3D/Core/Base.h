@@ -14,7 +14,7 @@ namespace dx3d {
 		virtual ~Base();
 
 		//retrives logger refrence 
-		virtual Logger& getLogger() const noexcept final; 
+		virtual Logger& getLogger() noexcept final; 
 
 	protected:
 

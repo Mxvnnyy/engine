@@ -25,3 +25,8 @@ dx3d::GameModule::~GameModule()
 	DX3DLogInfo("Game is Shutting down... :P");
 }
 
+void dx3d::GameModule::onInternalUpdate()
+{
+	m_graphicEngine->render(m_display->getSwapChain());
+
+}

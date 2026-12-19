@@ -26,7 +26,10 @@ namespace dx3d {
 		virtual ~GraphicsDevice() override;
 
 		SwapChainPtr createSwapChain(const SwapChainDesc& desc) const; 
+		DeviceContextPtr createDeviceContext(); 
 
+		void executeCommandList(DeviceContext& context); 
+		
 	private: 
 
 		GraphicsResourceDesc getGraphicsResourceDesc() const noexcept; 

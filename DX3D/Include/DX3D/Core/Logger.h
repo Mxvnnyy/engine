@@ -19,7 +19,7 @@ namespace dx3d {
 		virtual ~Logger();
 
 		//take in lvl and message in order to log like this [Level:Error] (message: failed to connect or smt) :3
-		void log(LogLevel level, const char* message) const;
+		void log(LogLevel level, const char* message);
 
 
 	protected:

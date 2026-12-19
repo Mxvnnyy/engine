@@ -1,6 +1,7 @@
 #include <DX3D/Graphics/GraphicsDevice.h>
 #include <DX3D/Graphics/GraphicLogUtils.h>
 #include <DX3D/Graphics/SwapChain.h>
+#include <DX3D/Graphics/DeviceContext.h>
 
 using namespace dx3d; 
 
@@ -56,6 +57,24 @@ dx3d::GraphicsDevice::~GraphicsDevice() {
 SwapChainPtr dx3d::GraphicsDevice::createSwapChain(const SwapChainDesc& desc) const {
 	
 	return std::make_shared<SwapChain>(desc, getGraphicsResourceDesc()); 
+
+}
+
+DeviceContextPtr dx3d::GraphicsDevice::createDeviceContext()
+{
+	return std::make_shared<DeviceContext>(getGraphicsResourceDesc()); 
+}
+
+void dx3d::GraphicsDevice::executeCommandList(DeviceContext& context)
+{
+
+	Microsoft::WRL::ComPtr<ID3D11CommandList> list{}; 
+
+	DX3DGraphicsLogThrowOnFail(context.m_context->FinishCommandList(false, &list),
+		"FinishCommandList failed...");
+
+	m_d3dContext->ExecuteCommandList(list.Get(), false); 
+
 
 }
 
